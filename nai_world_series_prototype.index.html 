@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ในโลกของฉัน | NAI WORLD SERIES</title>
+<style>
+:root{--pink:#f8cfe0;--pink2:#fff0f6;--blue:#ccecff;--blue2:#eef8ff;--ink:#39445b;--muted:#77839a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fffafd;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #f3e8ef}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:22px}
+.brand{font-weight:850;font-size:20px;white-space:nowrap;line-height:1.15}.brand span{display:block;font-size:10px;letter-spacing:2px;color:#8b9ab2;margin-top:4px}
+nav{display:flex;gap:18px;flex:1;flex-wrap:wrap}nav a{color:#68758d;text-decoration:none;font-size:14px}nav a:hover{color:#d66e9d}
+.actions{display:flex;gap:8px}.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.login{background:#fff0f6;color:#b95d87}.join{background:linear-gradient(100deg,#f4bcd5,#b9e3ff);color:#39445b}
+.hero{max-width:1180px;margin:24px auto 34px;padding:0 22px}.hero-card{min-height:300px;border-radius:28px;padding:38px;display:flex;align-items:center;background:linear-gradient(115deg,#ffe3ef,#e3f4ff 70%,#fff);overflow:hidden;position:relative}
+.hero-card:after{content:"✦  ✧  ✦";position:absolute;right:7%;top:18%;font-size:54px;color:#fff;opacity:.8;letter-spacing:18px}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#b45e88;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0 12px;max-width:570px}.hero p{max-width:520px;color:#68758d;line-height:1.8;margin:0 0 22px}.hero .btn{font-size:14px}
+main{max-width:1180px;margin:auto;padding:0 22px 60px}.section{margin:34px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.section h2{font-size:21px;margin:0}.section small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:white;border:1px solid #f2eaf0;border-radius:18px;overflow:hidden;box-shadow:0 7px 22px rgba(100,120,150,.07)}.poster{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:18px;font-weight:800;font-size:22px;color:#53627a;background:linear-gradient(145deg,#f8d6e6,#d7efff)}.poster.blue{background:linear-gradient(145deg,#d8efff,#f8e1ed)}.poster.lilac{background:linear-gradient(145deg,#e8ddff,#ffe4ef)}.poster.mint{background:linear-gradient(145deg,#d9f4ed,#dceeff)}.card-info{padding:13px 14px}.card-info strong{display:block;font-size:15px}.meta{font-size:12px;color:var(--muted);margin-top:5px}.tag{display:inline-block;margin-top:9px;padding:4px 9px;border-radius:20px;background:#fff0f6;color:#b45e88;font-size:11px}
+.notice{padding:18px 20px;background:var(--blue2);border:1px solid #d9efff;border-radius:18px;color:#61738b;line-height:1.7}
+footer{text-align:center;padding:28px 20px;background:#fff3f8;color:#8792a6;font-size:12px}
+@media(max-width:760px){.nav{gap:10px;flex-wrap:wrap}.brand{flex:1}nav{order:3;flex-basis:100%;overflow:auto;white-space:nowrap;padding:5px 0}.actions .btn{padding:8px 12px;font-size:12px}.hero-card{padding:26px;min-height:270px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.section h2{font-size:18px}}
+@media(max-width:380px){.grid{gap:9px}.poster{font-size:18px}.card-info{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">ในโลกของฉัน<span>NAI WORLD SERIES</span></div>
+    <nav>
+      <a href="#">หน้าแรก</a><a href="#new">มาใหม่</a><a href="#short">ซีรีส์สั้น</a><a href="#period">ย้อนยุค</a><a href="#novel">นิยาย</a><a href="#music">เพลง / MV</a>
+    </nav>
+    <div class="actions"><button class="btn login" onclick="alert('ตัวอย่างหน้าล็อกอิน — ยังไม่ได้เชื่อมระบบสมาชิกจริง')">เข้าสู่ระบบ</button><button class="btn join" onclick="alert('ตัวอย่างหน้าสมัครสมาชิก — ยังไม่ได้เก็บข้อมูลจริง')">สมัครสมาชิก</button></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-card">
+    <div>
+      <div class="eyebrow">YOUR LITTLE WORLD OF STORIES</div>
+      <h1>เปิดประตูสู่โลกแห่งเรื่องราว</h1>
+      <p>พื้นที่รวมซีรีส์ AI เรื่องสั้น เรื่องรัก และเรื่องราวจากจินตนาการ เลือกเรื่องที่ชอบแล้วออกเดินทางไปด้วยกัน</p>
+      <button class="btn join" onclick="document.getElementById('new').scrollIntoView({behavior:'smooth'})">เลือกชมซีรีส์</button>
+    </div>
+  </div>
+</section>
+<main>
+  <section class="section" id="new">
+    <div class="section-head"><h2>✨ ซีรีส์มาใหม่</h2><small>NEW RELEASES</small></div>
+    <div class="grid">
+      <article class="card"><div class="poster">ปักหมุดรัก<br>นายบอดี้การ์ด</div><div class="card-info"><strong>ปักหมุดรักนายบอดี้การ์ด</strong><div class="meta">โรแมนติก · คอมเมดี้</div><span class="tag">ซีรีส์ AI</span></div></article>
+      <article class="card"><div class="poster blue">รักข้ามเวลา</div><div class="card-info"><strong>รักข้ามเวลา</strong><div class="meta">พีเรียด · แฟนตาซี</div><span class="tag">ย้อนยุค</span></div></article>
+      <article class="card"><div class="poster lilac">รักนี้ไม่มีใครแทน</div><div class="card-info"><strong>รักนี้ไม่มีใครแทน</strong><div class="meta">โรแมนติก · ดราม่า</div><span class="tag">ซีรีส์ AI</span></div></article>
+      <article class="card"><div class="poster mint">เรื่องใหม่<br>เร็ว ๆ นี้</div><div class="card-info"><strong>เรื่องใหม่เร็ว ๆ นี้</strong><div class="meta">ติดตามผลงานใหม่</div><span class="tag">COMING SOON</span></div></article>
+    </div>
+  </section>
+  <section class="section" id="short"><div class="section-head"><h2>🎞️ ซีรีส์สั้น</h2><small>SHORT SERIES</small></div><div class="notice">พื้นที่สำหรับรวมซีรีส์ AI แบบตอนสั้น สามารถเพิ่มโปสเตอร์ ชื่อเรื่อง เรื่องย่อ และจำนวนตอนได้ในขั้นตอนถัดไป</div></section>
+  <section class="section" id="period"><div class="section-head"><h2>🏯 ซีรีส์ย้อนยุค (Period)</h2><small>PERIOD DRAMA</small></div><div class="notice">รวมเรื่องราวย้อนยุคและแฟนตาซี เช่น “รักข้ามเวลา”</div></section>
+  <section class="section" id="novel"><div class="section-head"><h2>📖 นิยาย</h2></div><div class="notice">พื้นที่สำหรับนิยายและเรื่องอ่านประกอบซีรีส์</div></section>
+  <section class="section" id="music"><div class="section-head"><h2>🎵 เพลง / MV</h2></div><div class="notice">พื้นที่รวมเพลงประกอบและมิวสิกวิดีโอ</div></section>
+  <section class="section"><div class="notice"><strong>หมายเหตุ:</strong> นี่คือเว็บไซต์ต้นแบบสำหรับทดลองหน้าตาเท่านั้น ปุ่มสมัครสมาชิก การเข้าสู่ระบบ การซื้อแพ็กเกจ และการเล่นวิดีโอยังไม่เชื่อมต่อระบบจริง และไม่มีการเก็บข้อมูลหรือรับชำระเงิน</div></section>
+</main>
+<footer>© 2026 ในโลกของฉัน · NAI WORLD SERIES<br>Made for stories, imagination & creativity</footer>
+</body>
+</html>
