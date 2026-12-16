@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAI WORLD SERIES</title>
+
+<style>
+:root {
+  --pink: #f5b8d8;
+  --light: #fff5fa;
+  --purple: #d9c8f3;
+  --text: #513b59;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Tahoma, sans-serif;
+  color: var(--text);
+  background: linear-gradient(145deg,#f8d8ef,#e7d8ff,#fff5fa);
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid white;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #bd72ad;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #9877a5;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #63466d;
+  background: rgba(255,255,255,.65);
+  padding: 13px 19px;
+  border-radius: 16px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+nav a:first-child {
+  background: #fff;
+  color: #c36da7;
+}
+
+.search {
+  padding: 0 18px;
+}
+
+.search input {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.hero {
+  margin: 25px 18px;
+  min-height: 300px;
+  border-radius: 25px;
+  padding: 30px 22px;
+  background: linear-gradient(140deg,#e8a9d5,#bda8e8,#f7cce4);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 25px #bd91c455;
+  text-align: center;
+}
+
+.hero small {
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.hero p {
+  font-size: 15px;
+}
+
+.hero button {
+  border: none;
+  background: white;
+  color: #c06fa8;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 15px auto 0;
+}
+
+.section {
+  padding: 10px 18px 25px;
+}
+
+.section h2 {
+  color: #a65f9c;
+  font-size: 21px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px #b98bb522;
+}
+
+.poster {
+  height: 190px;
+  background: linear-gradient(145deg,#edb7db,#cbb8f0,#f9dce9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px;
+}
+
+.card-info {
+  padding: 12px;
+}
+
+.card-info h3 {
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.card-info p {
+  font-size: 12px;
+  color: #a18ba6;
+  margin: 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #fce2f1;
+  color: #c16da7;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px 100px;
+  font-size: 12px;
+  color: #a17ca5;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255,255,255,.94);
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+  box-shadow: 0 -5px 20px #c5a1ce33;
+  border-radius: 22px 22px 0 0;
+}
+
+.bottom a {
+  text-decoration: none;
+  color: #9874a1;
+  text-align: center;
+  font-size: 12px;
+}
+
+.bottom span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌸 NAI WORLD SERIES</div>
+  <div class="subtitle">YOUR DREAM STORY</div>
+</header>
+
+<nav>
+  <a href="#">หน้าแรก</a>
+  <a href="#series">ซีรีส์</a>
+  <a href="#short">ซีรีส์สั้น</a>
+  <a href="#novel">นิยาย</a>
+  <a href="#music">เพลง / MV</a>
+</nav>
+
+<div class="search">
+  <input type="text" placeholder="⌕ ค้นหาซีรีส์ที่คุณชื่นชอบ...">
+</div>
+
+<section class="hero">
+  <small>NAI WORLD SERIES ORIGINAL</small>
+  <h1>โลกแห่งความฝัน ♡</h1>
+  <p>ทุกเรื่องราวความรัก เริ่มต้นได้ที่นี่</p>
+  <button onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
+    ▶ รับชมซีรีส์
+  </button>
+</section>
+
+<section class="section" id="series">
+  <h2>♡ ซีรีส์แนะนำ</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="poster">♡<br>LOVE STORY</div>
+      <div class="card-info">
+        <h3>คุณประธานที่รัก</h3>
+        <p>Romance · Drama</p>
+        <span class="badge">ซีรีส์แนะนำ</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="poster">♡<br>MY LOVE</div>
+      <div class="card-info">
+        <h3>เรื่องราวของหัวใจ</h3>
+        <p>Romance · Love</p>
+        <span class="badge">ซีรีส์ใหม่</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="poster">♡<br>SECRET LOVE</div>
+      <div class="card-info">
+        <h3>ความลับในหัวใจ</h3>
+        <p>Romance · Drama</p>
+        <span class="badge">Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="poster">♡<br>OUR STORY</div>
+      <div class="card-info">
+        <h3>รักนี้มีเพียงเรา</h3>
+        <p>Romance · Series</p>
+        <span class="badge">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="short">
+  <h2>♡ ซีรีส์สั้น</h2>
+  <div class="hero" style="min-height:150px;margin:0;">
+    <h2>SHORT SERIES</h2>
+    <p>เรื่องราวสั้น ๆ ที่เต็มไปด้วยความรู้สึก</p>
+  </div>
+</section>
+
+<section class="section" id="novel">
+  <h2>♡ นิยายของเรา</h2>
+  <p>ติดตามเรื่องราวสุดพิเศษจาก NAI WORLD SERIES</p>
+</section>
+
+<footer id="music">
+  ♡ NAI WORLD SERIES ♡<br>
+  © 2026 All Rights Reserved
+</footer>
+
+<div class="bottom">
+  <a href="#"><span>⌂</span>หน้าแรก</a>
+  <a href="#series"><span>▣</span>ซีรีส์</a>
+  <a href="#short"><span>▦</span>หมวดหมู่</a>
+  <a href="#music"><span>♫</span>เพลง</a>
+  <a href="#"><span>♡</span>บัญชี</a>
+</div>
+
+</body>
+</html>
