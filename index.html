@@ -225,18 +225,21 @@ async function loadDatabaseSeries(){
     const card = document.createElement("div");
     card.className = "card";
 
-    const poster = document.createElement("div");
-    poster.className = "poster";
+const poster = document.createElement("div");
+poster.className = "poster";
 
-    if(series.cover_url){
-      const img = document.createElement("img");
-      img.src = series.cover_url;
-      img.alt = series.title || "ภาพปกซีรีส์";
-      poster.appendChild(img);
-    }else{
-      poster.textContent = series.title || "ซีรีส์";
-    }
-
+if(series.cover_url){
+const img = document.createElement("img");
+img.src = series.cover_url;
+img.alt = series.title || "ภาพปกซีรีส์";
+img.style.width = "100%";
+img.style.height = "100%";
+img.style.objectFit = "cover";
+poster.appendChild(img);
+}else{
+poster.textContent = series.title || "ซีรีส์";
+}
+    
     const info = document.createElement("div");
     info.className = "card-info";
 
@@ -244,7 +247,7 @@ async function loadDatabaseSeries(){
     title.textContent = series.title || "ไม่มีชื่อ";
 
     const description = document.createElement("p");
-    description.textContent = series.genre || "";
+    description.textContent = series.description || "";
 
     const button = document.createElement("button");
     button.textContent = "ดูรายละเอียด";
