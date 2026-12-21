@@ -207,7 +207,7 @@ async function loadDatabaseSeries(){
   const {data,error} = await supabaseClient
     .from("series")
     .select("*")
-    .order("created_at",{ascending:false});
+    .order("id",{ascending:false});
 
   if(error){
     box.textContent = "โหลดข้อมูลไม่สำเร็จ: " + error.message;
