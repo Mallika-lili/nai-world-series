@@ -94,6 +94,19 @@ footer{text-align:center;padding:30px 15px 100px;font-size:12px;color:#a17ca5}
 <div class="card-info"><h3>รักนี้มีเพียงเรา</h3><p>Romance · Series</p><span class="badge">Coming Soon</span></div>
 </div>
 </div>
+<section class="section" id="databaseSeries">
+  <h2>♡ ซีรีส์ทั้งหมด</h2>
+  <div id="databaseCards" class="cards">
+    <p>กำลังโหลดซีรีส์...</p>
+  </div>
+</section>
+
+<section class="section" id="seriesDetail" style="display:none">
+  <button class="secondary" onclick="closeSeries()">← กลับ</button>
+  <h2 id="detailTitle"></h2>
+  <p id="detailDescription"></p>
+  <div id="episodeList"></div>
+  <div id="videoPlayer"></div>
 </section>
 <section class="section" id="short">
 <h2>♡ ซีรีส์สั้น</h2>
@@ -181,8 +194,127 @@ async function resetPassword(){
 function updateMember(user){
   document.getElementById("memberName").textContent=
     user ? "สมาชิก: "+user.email : "ยังไม่ได้เข้าสู่ระบบ";
+async function loadDatabaseSeries(){
+  const box = document.getElementById("databaseCards");
+
+  if(!supabaseClient){
+    box.textContent = "ไม่สามารถเชื่อมต่อฐานข้อมูลได้";
+    return;
+  }
+
+  box.innerHTML = "<p>กำลังโหลดซีรีส์...</p>";
+
+  const {data,error} = await supabaseClient
+    .from("series")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.textContent = "โหลดข้อมูลไม่สำเร็จ: " + error.message;
+    return;
+  }
+
+  if(!data || data.length === 0){
+    box.textContent = "ยังไม่มีซีรีส์ในระบบ";
+    return;
+  }
+
+  box.innerHTML = "";
+
+  data.forEach(series=>{
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const poster = document.createElement("div");
+    poster.className = "poster";
+
+    if(series.cover_url){
+      const img = document.createElement("img");
+      img.src = series.cover_url;
+      img.alt = series.title || "ภาพปกซีรีส์";
+      poster.appendChild(img);
+    }else{
+      poster.textContent = series.title || "ซีรีส์";
+    }
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const title = document.createElement("h3");
+    title.textContent = series.title || "ไม่มีชื่อ";
+
+    const description = document.createElement("p");
+    description.textContent = series.genre || "";
+
+    const button = document.createElement("button");
+    button.textContent = "ดูรายละเอียด";
+    button.addEventListener("click",()=>openSeries(series.id));
+
+    info.append(title,description,button);
+    card.append(poster,info);
+    box.appendChild(card);
+  });
 }
-if(supabaseClient){
+
+async function openSeries(seriesId){
+  const {data:series,error} = await supabaseClient
+    .from("series")
+    .select("*")
+    .eq("id",seriesId)
+    .single();
+
+  if(error){
+    alert("โหลดรายละเอียดไม่สำเร็จ");
+    return;
+  }
+
+  document.getElementById("seriesDetail").style.display="block";
+  document.getElementById("detailTitle").textContent=series.title;
+  document.getElementById("detailDescription").textContent=series.description || "";
+
+  const {data:episodes,error:episodeError} = await supabaseClient
+    .from("episodes")
+    .select("*")
+    .eq("series_id",seriesId)
+    .order("episode_number");
+
+  const list=document.getElementById("episodeList");
+  list.innerHTML="";
+
+  if(episodeError){
+    list.textContent="โหลดตอน EP ไม่สำเร็จ";
+    return;
+  }
+
+  if(!episodes || episodes.length===0){
+    list.textContent="ยังไม่มีตอนในซีรีส์นี้";
+    return;
+  }
+
+  episodes.forEach(ep=>{
+    const button=document.createElement("button");
+    button.textContent="EP."+ep.episode_number+" "+(ep.title || "");
+    button.addEventListener("click",()=>{
+      const player=document.getElementById("videoPlayer");
+      player.innerHTML="";
+
+      const video=document.createElement("video");
+      video.controls=true;
+      video.playsInline=true;
+      video.style.width="100%";
+      video.src=ep.video_url || "";
+      player.appendChild(video);
+    });
+    list.appendChild(button);
+  });
+
+  document.getElementById("seriesDetail").scrollIntoView({behavior:"smooth"});
+}
+
+function closeSeries(){
+  document.getElementById("seriesDetail").style.display="none";
+}
+if(supabaseClient){loadDatabaseSeries();
   supabaseClient.auth.getSession().then(({data})=>{
     updateMember(data.session?.user || null);
   });
